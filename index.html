@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Three Characters Canvas Game</title>
+  <style>
+    canvas {
+      border: 2px solid black;
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="gameCanvas" width="800" height="600"></canvas>
+
+<script>
+  let canvas = document.getElementById("gameCanvas");
+  let ctx = canvas.getContext("2d");
+
+  // THREE CHARACTERS
+  let characters = [
+    { x: 100, y: 100, w: 40, h: 40, color: "blue" },   // Player
+    { x: 300, y: 200, w: 40, h: 40, color: "red" },    // Enemy
+    { x: 500, y: 300, w: 40, h: 40, color: "green" }   // NPC
+  ];
+
+  function drawCharacters() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    characters.forEach(char => {
+      ctx.fillStyle = char.color;
+      ctx.fillRect(char.x, char.y, char.w, char.h);
+    });
+  }
+
+  drawCharacters();
+
+  // MOVE ONLY THE FIRST CHARACTER (PLAYER)
+  document.addEventListener("keydown", function(e) {
+    let speed = 5;
+    if (e.key === "ArrowRight") characters[0].x += speed;
+    if (e.key === "ArrowLeft") characters[0].x -= speed;
+    if (e.key === "ArrowUp") characters[0].y -= speed;
+    if (e.key === "ArrowDown") characters[0].y += speed;
+
+    drawCharacters();
+  });
+  // MOVE ONLY THE FIRST CHARACTER (ENEMY)
+  document.addEventListener("keydown", function(e) {
+    let speed = 5;
+    if (e.key === "d") characters[1].x += speed;
+    if (e.key === "a") characters[1].x -= speed;
+    if (e.key === "w") characters[1].y -= speed;
+    if (e.key === "s") characters[1].y += speed;
+
+    drawCharacters();
+  });
+  document.addEventListener("keydown", function(e) {
+    let speed = 5;
+    if (e.key === "j") characters[2].x += speed;
+    if (e.key === "g") characters[2].x -= speed;
+    if (e.key === "y") characters[2].y -= speed;
+    if (e.key === "h") characters[2].y += speed;
+
+    drawCharacters();
+  });
+</script>
+
+</body>
+</html>
